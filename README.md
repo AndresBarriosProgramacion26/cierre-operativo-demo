@@ -24,3 +24,26 @@ Caso de portafolio en Python y Excel, con datos completamente ficticios. El obje
 4. Comprueba que las filas incluidas, duplicadas y pendientes suman las filas que llegaron.
 
 El saldo corresponde solo al ejemplo. No es una utilidad contable ni incluye impuestos. El caso se preparó con asistencia de IA y se comprobó con datos sintéticos.
+
+## Verificar sin Excel
+
+Con Python 3.8 o superior, desde la raíz del repositorio, ejecuta:
+
+```sh
+python3 verificar_demo.py
+```
+
+No necesita paquetes externos. Revisa las cinco hojas del ejemplo, contrasta
+los movimientos y compara los totales calculados con los valores guardados
+en **Resumen**. No recalcula fórmulas de Excel ni modifica el libro. El
+verificador está hecho para el ejemplo ficticio, no para otros formatos.
+
+Tres filas ilustran el resultado sin descargar el Excel:
+
+| Origen | Fila | ID | Resultado |
+| --- | ---: | --- | --- |
+| Ventas | 5 | V3 | Copia exacta de la fila anterior; no se suma dos veces. |
+| Ventas | 7 | V7 | Fecha inválida (`2026-13-01`); queda para revisión. |
+| Gastos | 5 | G4 | Importe no numérico (`pendiente`); queda para revisión. |
+
+Pruebas del verificador: `python3 -m unittest discover -s tests`.
